@@ -17,18 +17,23 @@ public class DespesaService {
         return this.despesas;
     }
 
-    public Despesa buscarPorDescricao (String desc){
+    public List<Despesa> buscarPorDescricao (String desc){
+        List<Despesa> resultado = new ArrayList<>();
+
         for (Despesa a:despesas) {
             if (a.getDescricao().equals(desc)) {
-                return a;
+                resultado.add(a);
             }
         }
-        return null;
+        return resultado;
 
     }
 
-    public Boolean remover(String desc){
-        return despesas.removeIf(a -> a.getDescricao().equals(desc));
+    public Despesa removerPorIndice(int indice) {
+        if (indice >= 0 && indice < despesas.size()) {
+            return despesas.remove(indice);
+        }
+        return null;
     }
 
     public Double totalValor (){

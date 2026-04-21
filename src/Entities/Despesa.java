@@ -1,22 +1,23 @@
 package Entities;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class Despesa {
     private String descricao;
     private Double valor;
-    private Date data;
+    private LocalDate data;
     private Categoria categoria;
 
     public Despesa (){
 
     }
 
-    public Despesa(Categoria categoria, Date data, Double valor, String descricao) {
-        this.categoria = categoria;
-        this.data = data;
-        this.valor = valor;
+    public Despesa(String descricao, Double valor, LocalDate data, Categoria categoria) {
         this.descricao = descricao;
+        this.valor = valor;
+        this.data = data;
+        this.categoria = categoria;
     }
 
     public String getDescricao() {
@@ -35,11 +36,11 @@ public class Despesa {
         this.valor = valor;
     }
 
-    public Date getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(Date data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 
@@ -53,11 +54,10 @@ public class Despesa {
 
     @Override
     public String toString() {
-        return "Despesa{" +
-                "descricao='" + descricao + '\'' +
-                ", valor=" + valor +
-                ", data=" + data +
-                ", categoria=" + categoria +
-                '}';
+        return "Despesa:" +
+                "Descricao= '" + descricao + '\'' +
+                ", Valor= " + valor +
+                ", Data=" + data +
+                ", Categoria=" + categoria ;
     }
 }
